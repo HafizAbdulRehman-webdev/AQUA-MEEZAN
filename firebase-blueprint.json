@@ -1,0 +1,163 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog water product managed by Aqua Meezan admin and read by customers.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Product display name (e.g., 12L Slim Dispenser Jar)." },
+        "subtitle": { "type": "string", "description": "Short product description." },
+        "unitLabel": { "type": "string", "description": "Unit label (e.g., jar, pack, case, set)." },
+        "unitPrice": { "type": "number", "description": "Price per unit in PKR." },
+        "imageKey": { "type": "string", "enum": ["JAR", "PACK"], "description": "Bundled 3D product render template." },
+        "returnable": { "type": "boolean", "description": "Whether empty containers are returnable." },
+        "active": { "type": "boolean", "description": "Whether visible for customer ordering." },
+        "sortOrder": { "type": "integer", "description": "Catalog display order." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["title", "subtitle", "unitLabel", "unitPrice", "imageKey", "returnable", "active", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "PlantSettings": {
+      "title": "PlantSettings",
+      "description": "Global Aqua Meezan plant operations, delivery fees, announcements, and water quality metrics.",
+      "type": "object",
+      "properties": {
+        "plantName": { "type": "string", "description": "Display brand name." },
+        "helplinePhone": { "type": "string", "description": "Pakistani helpline contact number (03XXXXXXXXX)." },
+        "acceptingOrders": { "type": "boolean", "description": "Whether customers can place new orders." },
+        "announcement": { "type": "string", "description": "Optional live banner message for customers." },
+        "deliveryFee": { "type": "number", "description": "Standard delivery fee in PKR." },
+        "freeDeliveryThreshold": { "type": "number", "description": "Subtotal in PKR above which delivery is free." },
+        "expressFee": { "type": "number", "description": "Extra charge in PKR for Express 90 Min slot." },
+        "tdsPpm": { "type": "integer", "description": "Live plant TDS reading (ppm)." },
+        "phLevel": { "type": "number", "description": "Live plant pH level." },
+        "flowLph": { "type": "string", "description": "Plant flow rate label (e.g., 1.4k L/h)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["plantName", "helplinePhone", "acceptingOrders", "announcement", "deliveryFee", "freeDeliveryThreshold", "expressFee", "tdsPpm", "phLevel", "flowLph", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile and delivery preferences for Aqua Meezan.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Customer display name." },
+        "address": { "type": "string", "description": "Optional default delivery address." },
+        "phone": { "type": "string", "description": "Optional contact phone number." },
+        "dailyBottleGoal": { "type": "integer", "description": "Weekly bottle quota target." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "dailyBottleGoal", "createdAt", "updatedAt"]
+    },
+    "WaterOrder": {
+      "title": "WaterOrder",
+      "description": "Purified water bottle or dispenser jar distribution order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "customerName": { "type": "string", "description": "Customer display name for admin dispatch tracing." },
+        "customerPhone": { "type": "string", "description": "Mandatory normalized Pakistani mobile number (03XXXXXXXXX)." },
+        "productType": { "type": "string", "description": "Ordered catalog product ID." },
+        "productTitle": { "type": "string", "description": "Display label for the product." },
+        "quantity": { "type": "integer", "description": "Units ordered (1 to 100)." },
+        "unitPrice": { "type": "number", "description": "Price per unit in PKR." },
+        "deliveryFee": { "type": "number", "description": "Delivery charge in PKR applied at checkout." },
+        "totalPrice": { "type": "number", "description": "Total order price in PKR including delivery fee." },
+        "deliveryAddress": { "type": "string", "description": "Drop-off location." },
+        "deliverySlot": { "type": "string", "description": "Preferred delivery window." },
+        "status": {
+          "type": "string",
+          "enum": ["SCHEDULED", "DISPATCHED", "DELIVERED", "CANCELLED"],
+          "description": "Fulfillment lifecycle status; DELIVERED and CANCELLED are terminal for owners."
+        },
+        "emptyJarsReturned": { "type": "integer", "description": "Number of empty jars exchanged." },
+        "notes": { "type": "string", "description": "Optional customer instructions." },
+        "assignedDriver": { "type": "string", "description": "Optional rider/driver assigned by admin." },
+        "adminNote": { "type": "string", "description": "Optional internal dispatch note from admin." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "customerName",
+        "customerPhone",
+        "productType",
+        "productTitle",
+        "quantity",
+        "unitPrice",
+        "totalPrice",
+        "deliveryAddress",
+        "deliverySlot",
+        "status",
+        "emptyJarsReturned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SubscriptionPlan": {
+      "title": "SubscriptionPlan",
+      "description": "Recurring automated water delivery schedule.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "planName": { "type": "string", "description": "Friendly schedule name." },
+        "productType": { "type": "string", "description": "Catalog product ID." },
+        "quantity": { "type": "integer", "description": "Units per delivery." },
+        "cadence": {
+          "type": "string",
+          "enum": ["WEEKLY", "BIWEEKLY", "MONTHLY"]
+        },
+        "deliveryDay": { "type": "string", "description": "Scheduled weekday or interval label." },
+        "active": { "type": "boolean", "description": "Whether automated dispatch is active." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "planName", "productType", "quantity", "cadence", "deliveryDay", "active", "createdAt", "updatedAt"]
+    },
+    "ConciergeMessage": {
+      "title": "ConciergeMessage",
+      "description": "Saved conversation message with Hala, Aqua Meezan AI concierge.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "sender": { "type": "string", "enum": ["USER", "HALA"] },
+        "content": { "type": "string", "description": "Message text content." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "sender", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Global Aqua Meezan catalog products readable by signed-in users and writable only by admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlantSettings" },
+      "description": "Global plant configuration document (/settings/plant) readable by signed-in users and writable only by admins."
+    },
+    "/all_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/WaterOrder" },
+      "description": "Admin order tracing feed mirrored atomically with /users/{userId}/orders/{orderId}."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document isolated by Auth UID."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/WaterOrder" },
+      "description": "Customer water distribution orders scoped to owner and traceable by admins."
+    },
+    "/users/{userId}/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/SubscriptionPlan" },
+      "description": "Recurring water delivery schedules scoped to owner."
+    },
+    "/users/{userId}/concierge_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ConciergeMessage" },
+      "description": "AI concierge conversation log scoped to owner."
+    }
+  }
+}

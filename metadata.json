@@ -1,0 +1,6 @@
+{
+  "name": "Aqua Meezan",
+  "description": "3D animated water plant distribution app with delivery ordering, tank and bottle tracking, and an AI female concierge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

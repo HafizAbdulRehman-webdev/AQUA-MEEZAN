@@ -1,0 +1,73 @@
+<resources>
+    <string name="app_name">Aqua Meezan</string>
+    <string name="brand_tagline">Pure Hydration · Precision Distribution</string>
+    <string name="sign_in_headline">Welcome to Aqua Meezan</string>
+    <string name="sign_in_subtitle">Order 19L mineral jars, track live plant deliveries, and chat with Hala, your animated 3D AI concierge.</string>
+    <string name="sign_in_google_cta">Sign in with Google</string>
+    <string name="sign_in_security_note">Secured with Google Sign-In · Cloud synced orders</string>
+
+    <string name="nav_home">Plant</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_hala">Hala AI</string>
+    <string name="nav_plans">Plans</string>
+    <string name="nav_admin">Admin</string>
+
+    <string name="home_greeting_morning">Good morning</string>
+    <string name="home_hero_badge">RO + UV LIVE PLANT</string>
+    <string name="home_hero_title">Pure 7-Stage Filtration</string>
+    <string name="home_hero_subtitle">Crystal mineral balance ready for same-day distribution</string>
+    <string name="home_metric_tds">TDS</string>
+    <string name="home_metric_ph">pH</string>
+    <string name="home_metric_flow">Flow</string>
+    <string name="home_catalog_title">Distribution Catalog</string>
+    <string name="home_catalog_subtitle">Tap any product to schedule delivery</string>
+    <string name="home_ask_hala_title">Meet Hala, your 3D AI Host</string>
+    <string name="home_ask_hala_subtitle">Ask about mineral balance, bulk quotes, or refill plans</string>
+    <string name="home_ask_hala_cta">Talk to Hala</string>
+    <string name="home_recent_orders_title">Active Deliveries</string>
+    <string name="home_empty_orders">No active deliveries yet. Order a 19L jar or talk to Hala.</string>
+
+    <string name="orders_title">Orders &amp; Dispatch</string>
+    <string name="orders_new_button">New Order</string>
+    <string name="orders_empty_title">Your tank queue is clear</string>
+    <string name="orders_empty_subtitle">Place a purified water order and track dispatch status in real time.</string>
+    <string name="order_sheet_title">Schedule Water Delivery</string>
+    <string name="order_field_address">Delivery Address</string>
+    <string name="order_field_slot">Delivery Window</string>
+    <string name="order_field_notes">Driver Instructions (optional)</string>
+    <string name="order_field_quantity">Quantity</string>
+    <string name="order_field_return_jars">Empty Jars to Return</string>
+    <string name="order_confirm_cta">Confirm Order</string>
+    <string name="order_action_dispatch">Mark Dispatched</string>
+    <string name="order_action_deliver">Confirm Delivered</string>
+    <string name="order_action_cancel">Cancel Order</string>
+    <string name="order_action_delete">Remove</string>
+
+    <string name="hala_title">Hala · AI Concierge</string>
+    <string name="hala_subtitle">Aqua Meezan 3D Host</string>
+    <string name="hala_status_ready">Online &amp; listening</string>
+    <string name="hala_status_thinking">Analyzing your request…</string>
+    <string name="hala_status_speaking">Speaking…</string>
+    <string name="hala_input_hint">Ask Hala about orders, purity, or delivery…</string>
+    <string name="hala_send_cd">Send message to Hala</string>
+    <string name="hala_welcome_prompt">Ask me anything about Aqua Meezan mineral water, bulk distribution pricing, or your next 19L refill schedule.</string>
+    <string name="hala_voice_mute_cd">Toggle Hala voice speech</string>
+    <string name="hala_clear_cd">Clear conversation</string>
+
+    <string name="plans_title">Refill Plans</string>
+    <string name="plans_subtitle">Automate home or office water distribution</string>
+    <string name="plans_new_button">New Plan</string>
+    <string name="plans_empty_title">No refill plans yet</string>
+    <string name="plans_empty_subtitle">Create a recurring weekly or monthly delivery plan so you never run dry.</string>
+    <string name="plan_sheet_title">Create Refill Plan</string>
+    <string name="plan_field_name">Plan Name</string>
+    <string name="plan_field_day">Delivery Day</string>
+    <string name="plan_confirm_cta">Save Plan</string>
+    <string name="sign_out_label">Sign out</string>
+    <string name="profile_sheet_title">Customer Profile</string>
+    <string name="profile_field_name">Display Name</string>
+    <string name="profile_field_phone">Phone (optional)</string>
+    <string name="profile_field_address">Default Address (optional)</string>
+    <string name="profile_field_goal">Weekly Bottle Target</string>
+    <string name="profile_save_cta">Save Profile</string>
+</resources>
